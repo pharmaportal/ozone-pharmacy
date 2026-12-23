@@ -176,3 +176,9 @@ dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
   .qty-number { margin-right:0; }
 }
 @media(max-width:340px) { .pagination { flex-wrap:wrap; } }
+
+/* Official Ozone Hospital artwork; preserve its aspect ratio. */
+.hospital-logo { display:block; width:52px; height:50px; object-fit:contain; flex:none; }
+@media(max-width:900px) { .hospital-logo { width:42px; height:40px; } }
+@media(max-width:360px) { .hospital-logo { width:34px; height:33px; } }
+
