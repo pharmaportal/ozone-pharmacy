@@ -144,3 +144,35 @@ dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
   .pagination button { min-width: 40px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+
+/* Dark teal overview, kept deliberately compact. */
+.banner { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:19px 22px; margin-bottom:12px; border-radius:14px; background:linear-gradient(115deg,#103a49,#116465); color:#fff; box-shadow:0 4px 14px #103a4915; }
+.banner h1 { font-size:clamp(22px,3vw,33px); letter-spacing:-.025em; }
+.banner p { margin:5px 0 0; color:#dfefee; font-size:13px; }
+.banner-status { display:flex; flex-direction:column; align-items:stretch; gap:5px; flex:none; }
+.banner .status { background:#ffffff13; border:1px solid #ffffff26; color:#fff; padding:5px 10px; }
+.banner .status small { display:inline; color:#e2f1ee; margin-right:6px; }
+.banner .status strong { display:inline; }
+.banner .open-dot { background:#5de3a2; }
+.banner .date-dot { background:#f8d56b; }
+.stock-panel { border-top:1px solid var(--line); }
+.section-head { align-items:center; }
+.section-head h2 { font-size:21px; }
+.qty-number { font-weight:700; font-variant-numeric:tabular-nums; margin-right:6px; }
+.qty-status { display:inline-block; border-radius:99px; font-size:10px; font-weight:650; padding:2px 7px; white-space:normal; }
+.qty-status.available { color:#146044; background:#dcf6e5; }
+.qty-status.unavailable { color:#a2343d; background:#fde7e9; }
+.qty-status.unknown { color:#5e655f; background:#eef0ef; }
+#contact-actions { margin-top:10px; }
+@media(max-width:760px) {
+  .banner { align-items:flex-start; flex-direction:column; gap:9px; padding:13px; margin-bottom:9px; border-radius:11px; }
+  .banner-status { flex-direction:row; flex-wrap:wrap; gap:5px; }
+  .banner .status { padding:4px 7px; }
+  .banner .status small { font-size:10px; margin-right:4px; }
+  .banner .status strong { font-size:11px; }
+  .section-head { flex-direction:row; align-items:flex-start; gap:6px; }
+  .section-head h2 { font-size:19px; }
+  .section-head .pill { flex:none; padding:4px 7px; font-size:11px; }
+  .qty-number { margin-right:0; }
+}
+@media(max-width:340px) { .pagination { flex-wrap:wrap; } }
