@@ -12,7 +12,7 @@ permissions:
   contents: read
 jobs:
   responsive:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -52,8 +52,10 @@ jobs:
                   assert page.locator('a[href^="tel:"]').count() == 1
                   assert page.locator('a[href^="mailto:"]').count() == 1
                   assert page.locator('a[href^="https://wa.me/"]').count() == 1
-                  assert page.locator('#contact-fields dd').count() == 1
+                  assert page.locator('#hours').is_visible()
+                  assert page.locator('#contact-fields').count() == 0
                   assert page.locator('#contact-actions a').count() == 4
+                  assert page.locator('#body a').count() == 0
                   if count:
                       size = 10 if width <= 760 else 20
                       assert page.locator('#body tr').count() == min(size, count)
@@ -87,3 +89,4 @@ jobs:
               browser.close()
           server.shutdown()
           PY
+
